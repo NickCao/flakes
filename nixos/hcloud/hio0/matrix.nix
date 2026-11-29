@@ -504,11 +504,6 @@ in
         always_custom_emoji_reaction = false;
         always_tombstone_on_supergroup_migration = false;
         animated_sticker = {
-          args = {
-            fps = 25;
-            height = 256;
-            width = 256;
-          };
           convert_from_webm = true;
           target = "webp";
         };
