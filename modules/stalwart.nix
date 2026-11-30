@@ -55,9 +55,8 @@ in
         KillSignal = "SIGINT";
         Restart = "on-failure";
         RestartSec = 5;
-        ExecStart = [
-          "${lib.getExe cfg.package} --config=${settingsFormat.generate "config.json" cfg.settings}"
-        ];
+        ExecStart = "${lib.getExe cfg.package} --config=${settingsFormat.generate "config.json" cfg.settings}";
+        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
         SyslogIdentifier = "stalwart";
         StateDirectory = [ "stalwart" ];
         User = "stalwart";
@@ -102,13 +101,9 @@ in
       startAt = "daily";
       serviceConfig = {
         Type = "oneshot";
-        EnvironmentFile = applyCfg.credentialFile;
-        RuntimeDirectory = [ "stalwart-reload-certificate" ];
-        Environment = [ "HOME=%t/stalwart-reload-certificate" ];
         DynamicUser = true;
         ExecStart = [
           "!${config.systemd.package}/bin/systemctl reload stalwart.service"
-          "${lib.getExe pkgs.stalwart-cli} create Action/ReloadTlsCertificates --json '{}'"
         ];
       };
     };
