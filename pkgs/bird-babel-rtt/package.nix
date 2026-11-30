@@ -12,14 +12,14 @@
 stdenv.mkDerivation {
   pname = "bird-babel-rtt";
 
-  version = "3.3.3-unstable-2026-10-12";
+  version = "3.3.3-unstable-2026-11-30";
 
   src = fetchFromGitHub {
     owner = "NickCao";
     repo = "bird";
-    rev = "95dfb71dbf65a0d07308081a9ff773d50f8a8346";
+    rev = "db62d3aed1184177266fb25f4c1173c330f6e089";
     fetchSubmodules = false;
-    hash = "sha256-NSmWVbf7r+O8WlztgNFNVPyl/yW/ALzg8xU0hIF4la0=";
+    hash = "sha256-tqcikcwmVhyM4ywCwEh7PpHCiUd1BYHVIisbasR+DHo=";
   };
 
   nativeBuildInputs = [
