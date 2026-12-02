@@ -2,6 +2,7 @@
   nixpkgs,
   inputs,
   self,
+  keys,
   ...
 }:
 
@@ -17,6 +18,6 @@ nixpkgs.lib.nixosSystem {
     inputs.jetpack.nixosModules.default
   ];
   specialArgs = {
-    inherit inputs;
+    inherit inputs keys;
   };
 }

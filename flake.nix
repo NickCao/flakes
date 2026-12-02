@@ -68,6 +68,10 @@
     let
       data = builtins.fromJSON (builtins.readFile ./zones/data.json);
       lib = inputs.nixpkgs.lib;
+      keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOLQwaWXeJipSuAB+lV202yJOtAgJSNzuldH7JAf2jji"
+        "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAICKH4SwgJUkebLaYlrPsNDtnTNtoGRi3Qp/L6POetgySAAAACnNzaDptYXN0ZXI="
+      ];
     in
     flake-utils.lib.eachSystem
       [
@@ -126,13 +130,28 @@
           inherit self nixpkgs inputs;
         };
         subframe = import ./nixos/subframe {
-          inherit self nixpkgs inputs;
+          inherit
+            self
+            nixpkgs
+            inputs
+            keys
+            ;
         };
         armchair = import ./nixos/armchair {
-          inherit self nixpkgs inputs;
+          inherit
+            self
+            nixpkgs
+            inputs
+            keys
+            ;
         };
         jetson = import ./nixos/jetson {
-          inherit self nixpkgs inputs;
+          inherit
+            self
+            nixpkgs
+            inputs
+            keys
+            ;
         };
       }
       // self.colmenaHive.nodes;
@@ -144,10 +163,7 @@
               data.nodes = data.nodes.value;
               data.nameservers = data.nameservers.value;
               data.secondary_nameservers = data.secondary_nameservers.value;
-              data.keys = [
-                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOLQwaWXeJipSuAB+lV202yJOtAgJSNzuldH7JAf2jji"
-                "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAICKH4SwgJUkebLaYlrPsNDtnTNtoGRi3Qp/L6POetgySAAAACnNzaDptYXN0ZXI="
-              ];
+              data.keys = keys;
             };
             nixpkgs = import inputs.nixpkgs { system = "x86_64-linux"; };
           };

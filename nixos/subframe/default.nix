@@ -2,6 +2,7 @@
   nixpkgs,
   inputs,
   self,
+  keys,
   ...
 }:
 
@@ -21,6 +22,6 @@ nixpkgs.lib.nixosSystem {
   ];
 
   specialArgs = {
-    inherit inputs;
+    inherit inputs keys;
   };
 }
