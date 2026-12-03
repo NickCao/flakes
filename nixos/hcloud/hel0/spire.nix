@@ -43,8 +43,17 @@ in
       server = {
         audit_log_enabled = true;
         audit_log_exclude_agent_sync = true;
+
         bind_address = "[::]";
         bind_port = 9443;
+
+        ca_key_type = "ec-p384";
+        jwt_key_type = "ec-p384";
+
+        tls_config = {
+          min_tls_version = "VersionTLS13";
+        };
+
         prune_attested_nodes_expired_for = "24h";
         trust_domain = "nichi.link";
         ca_subject = {
