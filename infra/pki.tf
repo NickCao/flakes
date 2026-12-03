@@ -43,7 +43,7 @@ resource "vault_pki_secret_backend_root_sign_intermediate" "pki_users_intermedia
 
 resource "vault_pki_secret_backend_intermediate_set_signed" "pki_users_intermediate" {
   backend     = vault_mount.pki_users_intermediate.path
-  certificate = vault_pki_secret_backend_root_sign_intermediate.pki_users_intermediate.certificate_bundle
+  certificate = vault_pki_secret_backend_root_sign_intermediate.pki_users_intermediate.certificate
 }
 
 resource "vault_pki_secret_backend_config_issuers" "pki_users_intermediate" {
