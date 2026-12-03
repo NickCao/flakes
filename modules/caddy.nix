@@ -61,7 +61,7 @@ in
         tls.automation.policies = [
           {
             disable_ocsp_stapling = true;
-            key_type = "p256";
+            key_type = "p384";
             issuers = lib.singleton {
               module = "acme";
               profile = "shortlived";
