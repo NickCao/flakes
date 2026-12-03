@@ -99,8 +99,11 @@ in
                     pem_files = lib.singleton chain;
                   };
                 };
+                protocol_min = "tls1.3";
               }
-              ++ [ { } ]
+              ++ lib.singleton {
+                protocol_min = "tls1.3";
+              }
             );
           };
           servers.metrics = {
