@@ -3,6 +3,15 @@ resource "keycloak_realm" "nichi" {
   default_signature_algorithm = "RS256"
 }
 
+resource "keycloak_realm_keystore_rsa_generated" "rsa_generated_4096" {
+  realm_id = keycloak_realm.nichi.id
+  name     = "rsa-generated-4096"
+
+  priority  = 200
+  algorithm = "RS256"
+  key_size  = 4096
+}
+
 resource "keycloak_role" "trusted" {
   realm_id    = keycloak_realm.nichi.id
   name        = "trusted"
