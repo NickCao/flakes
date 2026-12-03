@@ -10,9 +10,9 @@ resource "vault_pki_secret_backend_root_cert" "users" {
   backend = vault_mount.pki_users.path
   type    = "internal"
 
-  common_name = "Nichi Yorozuya User CA"
+  common_name = "Nichi Yorozuya User CA Root X1"
   key_type    = "ec"
-  key_bits    = 256
+  key_bits    = 384
   ttl         = "87600h"
 }
 
@@ -28,9 +28,9 @@ resource "vault_pki_secret_backend_intermediate_cert_request" "pki_users_interme
   backend = vault_mount.pki_users_intermediate.path
   type    = "internal"
 
-  common_name = "Nichi Yorozuya User Intermediate CA E1"
+  common_name = "Nichi Yorozuya User CA Intermediate E2"
   key_type    = "ec"
-  key_bits    = 256
+  key_bits    = 384
 }
 
 resource "vault_pki_secret_backend_root_sign_intermediate" "pki_users_intermediate" {
