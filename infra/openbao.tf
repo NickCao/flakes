@@ -42,7 +42,7 @@ resource "vault_kv_secret_v2" "scaleway_iam_litestream" {
 resource "vault_kv_secret_v2" "vultr_bgp_password" {
   mount                = vault_mount.secrets.path
   name                 = "vultr_bgp_password"
-  data_json_wo_version = 1
+  data_json_wo_version = 2
   data_json_wo = jsonencode(
     {
       password = local.secrets.vultr.bgp_password
