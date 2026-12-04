@@ -369,7 +369,7 @@ in
                 import none;
                 export where proto = "announce4";
               };
-              local as 209297;
+              local as 217892;
               graceful restart on;
               multihop 2;
               neighbor 169.254.169.254 as 64515;
@@ -382,7 +382,7 @@ in
                 import none;
                 export where proto = "announce6";
               };
-              local as 209297;
+              local as 217892;
               graceful restart on;
               multihop 2;
               neighbor 2001:19f0:ffff::1 as 64515;
