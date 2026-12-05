@@ -34,6 +34,9 @@ in
         trust_domain = "nichi.link";
         trust_bundle_url = "https://spire.nichi.co";
         trust_bundle_format = "spiffe";
+
+        # agent_svid_key_type = "ec-p384"; TODO: enable on next release
+        workload_x509_svid_key_type = "ec-p384";
       };
       plugins = {
         KeyManager.memory = { };
