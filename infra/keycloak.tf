@@ -210,8 +210,16 @@ resource "keycloak_openid_client_scope" "stalwart_full" {
   consent_screen_text = "Stalwart full access"
 }
 
-resource "keycloak_realm_optional_client_scopes" "oauth_public" {
+resource "keycloak_client_scope_assignments" "nichi" {
   realm_id = keycloak_realm.nichi.id
+  default_scopes = [
+    "acr",
+    "basic",
+    "email",
+    "profile",
+    "roles",
+    "web-origins"
+  ]
   optional_scopes = [
     "offline_access",
     keycloak_openid_client_scope.stalwart.name,
