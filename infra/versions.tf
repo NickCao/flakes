@@ -25,15 +25,15 @@ terraform {
     }
   }
   encryption {
-    method "aes_gcm" "default" {
-      keys = key_provider.pbkdf2.default
+    method "aes_gcm" "_20261206" {
+      keys = key_provider.pbkdf2._20261206
     }
     state {
-      method   = method.aes_gcm.default
+      method   = method.aes_gcm._20261206
       enforced = true
     }
     plan {
-      method   = method.aes_gcm.default
+      method   = method.aes_gcm._20261206
       enforced = true
     }
   }
