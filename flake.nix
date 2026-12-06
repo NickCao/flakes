@@ -96,7 +96,6 @@
               nativeBuildInputs = [
                 sops
                 age
-                age-plugin-tpm
                 colmena
                 mdbook
                 docker-compose
