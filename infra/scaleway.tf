@@ -295,7 +295,7 @@ resource "scaleway_job_definition" "rclone" {
   memory_limit           = 512
   local_storage_capacity = 1000
 
-  image_uri = "ghcr.io/rclone/rclone:1.75.1"
+  image_uri = "ghcr.io/rclone/rclone:1.76.0"
   args = [
     "sync",
     "--s3-no-check-bucket",
@@ -309,8 +309,15 @@ resource "scaleway_job_definition" "rclone" {
     secret_id = scaleway_secret.rclone.id
     file      = "/config/rclone/rclone.conf"
   }
+}
 
-  cron {
+resource "scaleway_job_trigger" "rclone" {
+  name   = "rclone"
+  region = module.nichi_backup_par.region
+
+  job_definition_id = scaleway_job_definition.rclone.id
+
+  cron_config = {
     schedule = "30 1 * * *"
     timezone = "Etc/UTC"
   }
