@@ -25,7 +25,10 @@
     extraArgs = [ "--ipv4" ];
   };
 
-  boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot = {
+    enable = true;
+    configurationLimit = 3;
+  };
   boot.loader.efi.canTouchEfiVariables = true;
 
   boot.kernel.sysctl."vm.mmap_rnd_bits" = 31;
