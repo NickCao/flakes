@@ -404,7 +404,11 @@ in
       };
       systemd.network.networks.amprnet = {
         name = "amprnet";
-        address = [ "44.32.148.1/32" ];
+        address = [
+          "44.32.148.1/32"
+          "2a0e:aa06:580::1/128"
+          "2a0c:b641:690::1/128"
+        ];
       };
       systemd.services.bird = {
         restartIfChanged = false;
