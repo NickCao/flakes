@@ -314,7 +314,9 @@ in
             '') cfg.bird.routes}
             ${optionalString cfg.bird.exit.enable ''
               route 2a0c:b641:69c::/48 from ::/0 unreachable;
+              route 2a0e:aa06:580::/44 from ::/0 unreachable;
               route ::/0 from 2a0c:b641:69c::/48 via "stateles";
+              route ::/0 from 2a0e:aa06:580::/44 via "stateles";
             ''}
             ${optionalString cfg.divi.enable ''
               route 64:ff9b::/96 from 2a0c:b641:69c::/48 via "stateles";
@@ -345,9 +347,9 @@ in
             }
             protocol static announce6 {
               ipv6;
-              route 2a0c:b641:69c::/48 via "gravity";
               route 2a0c:b641:690::/44 unreachable;
-              route 2602:feda:bc0::/44 unreachable;
+              route 2a0c:b641:69c::/48 via "gravity";
+              route 2a0e:aa06:580::/44 via "gravity";
             }
             protocol kernel kernel4 {
               ipv4 {
