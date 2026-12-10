@@ -17,7 +17,7 @@ in
 
   systemd.services.stalwart.environment = {
     STALWART_PUBLIC_URL = "https://${host}";
-    # STALWART_UPDATE_ROLE_PERMISSIONS = "true";
+    STALWART_UPDATE_ROLE_PERMISSIONS = "true";
   };
 
   services.stalwart = {
