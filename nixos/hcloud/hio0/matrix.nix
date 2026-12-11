@@ -303,6 +303,7 @@ in
         }
         {
           path = "/run/matrix-synapse/synapse.sock";
+          mode = "0666";
           type = "http";
           resources = lib.singleton {
             compress = true;
@@ -694,20 +695,18 @@ in
               };
             }
             {
-              match = [
-                {
-                  path = [
-                    "/_matrix/*"
-                    "/_synapse/*"
-                  ];
-                }
-              ];
-              handle = [
-                {
-                  handler = "reverse_proxy";
-                  upstreams = [ { dial = "127.0.0.1:${toString config.lib.ports.synapse}"; } ];
-                }
-              ];
+              match = lib.singleton {
+                path = [
+                  "/_matrix/*"
+                  "/_synapse/*"
+                ];
+              };
+              handle = lib.singleton {
+                handler = "reverse_proxy";
+                upstreams = lib.singleton {
+                  dial = "unix//run/matrix-synapse/synapse.sock";
+                };
+              };
             }
             {
               handle = [

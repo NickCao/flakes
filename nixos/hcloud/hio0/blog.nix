@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
 
   cloud.caddy.settings.apps.http.servers.default.routes = [
@@ -42,18 +47,16 @@
       ];
     }
     {
-      match = [
-        {
-          host = [ "nichi.co" ];
-          path = [ "/.well-known/matrix/client" ];
-        }
-      ];
-      handle = [
-        {
-          handler = "reverse_proxy";
-          upstreams = [ { dial = "127.0.0.1:${toString config.lib.ports.synapse}"; } ];
-        }
-      ];
+      match = lib.singleton {
+        host = lib.singleton "nichi.co";
+        path = lib.singleton "/.well-known/matrix/client";
+      };
+      handle = lib.singleton {
+        handler = "reverse_proxy";
+        upstreams = lib.singleton {
+          dial = "unix//run/matrix-synapse/synapse.sock";
+        };
+      };
     }
     {
       match = [
