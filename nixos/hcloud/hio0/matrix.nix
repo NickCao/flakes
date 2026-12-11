@@ -293,15 +293,24 @@ in
           tls = false;
           type = "http";
           x_forwarded = true;
-          resources = [
-            {
-              compress = true;
-              names = [
-                "client"
-                "federation"
-              ];
-            }
-          ];
+          resources = lib.singleton {
+            compress = true;
+            names = [
+              "client"
+              "federation"
+            ];
+          };
+        }
+        {
+          path = "/run/matrix-synapse/synapse.sock";
+          type = "http";
+          resources = lib.singleton {
+            compress = true;
+            names = [
+              "client"
+              "federation"
+            ];
+          };
         }
       ];
 
