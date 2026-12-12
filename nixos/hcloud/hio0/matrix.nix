@@ -483,7 +483,7 @@ in
       encryption.allow = false;
       env_config_prefix = "MAUTRIX_TELEGRAM_";
       homeserver = {
-        address = "unix:/run/matrix-synapse/synapse.sock";
+        address = "http://127.0.0.1:${toString config.lib.ports.synapse}";
         async_media = true;
         domain = "nichi.co";
         message_send_checkpoint_endpoint = null;
