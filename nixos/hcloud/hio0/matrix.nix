@@ -160,7 +160,7 @@ in
             kind = "synapse";
             homeserver = config.services.matrix-synapse.settings.server_name;
             secret_file = "/run/credentials/matrix-authentication-service.service/shared";
-            endpoint = "http://127.0.0.1:${toString config.lib.ports.synapse}";
+            socket = "/run/matrix-synapse/synapse.sock";
           };
           passwords = {
             enabled = true;
