@@ -286,18 +286,34 @@ in
         }
       ];
 
-      listeners = lib.singleton {
-        path = "/run/matrix-synapse/synapse.sock";
-        mode = "0666";
-        type = "http";
-        resources = lib.singleton {
-          compress = true;
-          names = [
-            "client"
-            "federation"
-          ];
-        };
-      };
+      listeners = [
+        {
+          bind_addresses = [ "127.0.0.1" ];
+          port = config.lib.ports.synapse;
+          tls = false;
+          type = "http";
+          x_forwarded = true;
+          resources = lib.singleton {
+            compress = true;
+            names = [
+              "client"
+              "federation"
+            ];
+          };
+        }
+        {
+          path = "/run/matrix-synapse/synapse.sock";
+          mode = "0666";
+          type = "http";
+          resources = lib.singleton {
+            compress = true;
+            names = [
+              "client"
+              "federation"
+            ];
+          };
+        }
+      ];
 
       media_retention = {
         remote_media_lifetime = "14d";

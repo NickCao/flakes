@@ -1,6 +1,7 @@
 { ... }:
 {
   lib.ports = {
+    synapse = 8196;
     mautrix-telegram = 29317;
     meow = 8002;
     oproxy = 8003;
