@@ -483,6 +483,8 @@ in
       encryption.allow = false;
       env_config_prefix = "MAUTRIX_TELEGRAM_";
       homeserver = {
+        # https://github.com/element-hq/synapse/issues/16742
+        # https://github.com/element-hq/synapse/issues/18940
         address = "http://127.0.0.1:${toString config.lib.ports.synapse}";
         async_media = true;
         domain = "nichi.co";
