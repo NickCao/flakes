@@ -248,7 +248,6 @@ in
 
   services.matrix-synapse = {
     enable = true;
-    enableRegistrationScript = false;
     withJemalloc = true;
     plugins = with config.services.matrix-synapse.package.plugins; [
       matrix-synapse-s3-storage-provider
