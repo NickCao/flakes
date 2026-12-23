@@ -23,6 +23,7 @@
       # Features
       ENABLED_FEATURES = builtins.toJSON [
         "apis"
+        "apiKeys"
       ];
     };
     credentials = {
