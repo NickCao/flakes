@@ -30,6 +30,8 @@
       CIMD_URL_ALLOWLIST = builtins.toJSON [
         "https://mail.scp.link/account/oauth-client.json"
         "https://mail.scp.link/oauth-clients/thunderbird.json"
+        "https://mail.nichi.co/account/oauth-client.json"
+        "https://mail.nichi.co/oauth-clients/thunderbird.json"
       ];
     };
     credentials = {

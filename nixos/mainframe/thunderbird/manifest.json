@@ -9,12 +9,12 @@
     }
   },
   "oauth_provider": {
-    "issuer": "id.nichi.co",
+    "issuer": "auth.nichi.co",
     "clientId": "https://mail.nichi.co/oauth-clients/thunderbird.json",
     "clientSecret": "",
-    "issuerIdentifier": "https://id.nichi.co/realms/nichi",
-    "authorizationEndpoint": "https://id.nichi.co/realms/nichi/protocol/openid-connect/auth",
-    "tokenEndpoint": "https://id.nichi.co/realms/nichi/protocol/openid-connect/token",
+    "issuerIdentifier": "https://auth.nichi.co",
+    "authorizationEndpoint": "https://auth.nichi.co/authorize?resource=https://mail.nichi.co",
+    "tokenEndpoint": "https://auth.nichi.co/api/oidc/token",
     "redirectionEndpoint": "http://localhost",
     "usePKCE": true,
     "useExternalBrowser": true,
