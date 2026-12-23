@@ -22,8 +22,14 @@
       ANALYTICS_DISABLED = true;
       # Features
       ENABLED_FEATURES = builtins.toJSON [
+        "cimd"
         "apis"
         "apiKeys"
+      ];
+      # OIDC
+      CIMD_URL_ALLOWLIST = builtins.toJSON [
+        "https://mail.scp.link/account/oauth-client.json"
+        "https://mail.scp.link/oauth-clients/thunderbird.json"
       ];
     };
     credentials = {

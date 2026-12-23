@@ -168,8 +168,8 @@ in
           value = {
             directory-keycloak = {
               "@type" = "Oidc";
-              description = "keycloak";
-              issuerUrl = "https://id.nichi.co/realms/nichi";
+              description = "auth.nichi.co";
+              issuerUrl = "https://auth.nichi.co";
               usernameDomain = base;
 
               claimUsername = "preferred_username";
