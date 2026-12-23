@@ -23,6 +23,9 @@ terraform {
     vault = {
       source = "hashicorp/vault"
     }
+    pocketid = {
+      source = "pocket-id/pocketid"
+    }
   }
   encryption {
     method "aes_gcm" "_20261206" {

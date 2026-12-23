@@ -21,6 +21,11 @@ provider "keycloak" {
   url           = "https://id.nichi.co"
 }
 
+provider "pocketid" {
+  base_url  = "https://auth.nichi.co"
+  api_token = local.secrets.pocketid.token
+}
+
 provider "scaleway" {
   organization_id = local.secrets.scaleway.organization_id
   access_key      = local.secrets.scaleway.access_key

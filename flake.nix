@@ -109,6 +109,7 @@
                     scaleway_scaleway
                     hashicorp_vault
                     hashicorp_random
+                    pocket-id_pocketid
                   ]
                 ))
               ];
