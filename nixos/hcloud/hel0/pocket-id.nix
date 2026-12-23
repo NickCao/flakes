@@ -20,6 +20,10 @@
       # External services
       VERSION_CHECK_DISABLED = true;
       ANALYTICS_DISABLED = true;
+      # Features
+      ENABLED_FEATURES = builtins.toJSON [
+        "apis"
+      ];
     };
     credentials = {
       ENCRYPTION_KEY = config.sops.secrets.pocket-id.path;
