@@ -54,6 +54,7 @@ dns.lib.toString "nichi.co" {
     api.CNAME = [ "hel1.nichi.link." ];
     bao.CNAME = [ "hel0.nichi.link." ];
     rss.CNAME = [ "hio0.nichi.link." ];
+    auth.CNAME = [ "hel0.nichi.link." ];
     logs.CNAME = [ "hel1.nichi.link." ];
     mail.CNAME = [ "iad0.nichi.link." ];
     ntfy.CNAME = [ "hel1.nichi.link." ];
