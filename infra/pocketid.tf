@@ -21,6 +21,18 @@ resource "pocketid_api" "mail_scp_link" {
       name                     = "Files"
       allowed_for_cimd_clients = true
     }
+    "urn:stalwart:oauth:scope:security" = {
+      name                     = "Stalwart security settings"
+      allowed_for_cimd_clients = true
+    }
+    "urn:stalwart:oauth:scope:settings" = {
+      name                     = "Stalwart settings"
+      allowed_for_cimd_clients = true
+    }
+    "urn:stalwart:oauth:scope:full" = {
+      name                     = "Stalwart full access"
+      allowed_for_cimd_clients = true
+    }
   }
 }
 
@@ -45,6 +57,18 @@ resource "pocketid_api" "mail_nichi_co" {
     }
     "urn:ietf:params:oauth:scope:files" = {
       name                     = "Files"
+      allowed_for_cimd_clients = true
+    }
+    "urn:stalwart:oauth:scope:security" = {
+      name                     = "Stalwart security settings"
+      allowed_for_cimd_clients = true
+    }
+    "urn:stalwart:oauth:scope:settings" = {
+      name                     = "Stalwart settings"
+      allowed_for_cimd_clients = true
+    }
+    "urn:stalwart:oauth:scope:full" = {
+      name                     = "Stalwart full access"
       allowed_for_cimd_clients = true
     }
   }
