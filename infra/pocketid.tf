@@ -23,3 +23,29 @@ resource "pocketid_api" "mail_scp_link" {
     }
   }
 }
+
+resource "pocketid_api" "mail_nichi_co" {
+  name     = "Stalwart (mail.nichi.co)"
+  resource = "https://mail.nichi.co"
+
+  allow_cimd_clients = true
+
+  permissions = {
+    "urn:ietf:params:oauth:scope:mail" = {
+      name                     = "Email"
+      allowed_for_cimd_clients = true
+    }
+    "urn:ietf:params:oauth:scope:contacts" = {
+      name                     = "Contacts"
+      allowed_for_cimd_clients = true
+    }
+    "urn:ietf:params:oauth:scope:calendars" = {
+      name                     = "Calendars"
+      allowed_for_cimd_clients = true
+    }
+    "urn:ietf:params:oauth:scope:files" = {
+      name                     = "Files"
+      allowed_for_cimd_clients = true
+    }
+  }
+}
