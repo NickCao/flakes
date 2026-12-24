@@ -56,9 +56,9 @@ resource "vault_jwt_auth_backend" "oidc" {
   path = "oidc"
   type = "oidc"
 
-  oidc_discovery_url = "https://id.nichi.co/realms/nichi"
-  oidc_client_id     = keycloak_openid_client.openbao.client_id
-  oidc_client_secret = keycloak_openid_client.openbao.client_secret
+  oidc_discovery_url = "https://auth.nichi.co"
+  oidc_client_id     = pocketid_client.openbao.id
+  oidc_client_secret = pocketid_client.openbao.client_secret
 }
 
 resource "vault_pki_secret_backend_role" "oidc_user" {
@@ -118,7 +118,7 @@ resource "vault_jwt_auth_backend_role" "oidc_user" {
 
   user_claim            = "sub"
   oidc_scopes           = ["email"]
-  allowed_redirect_uris = keycloak_openid_client.openbao.valid_redirect_uris
+  allowed_redirect_uris = pocketid_client.openbao.callback_urls
 
   claim_mappings = {
     email = "email"
