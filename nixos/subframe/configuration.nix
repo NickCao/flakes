@@ -54,14 +54,24 @@
           source = "/incus";
         };
       };
-      networks = lib.singleton {
-        name = "default";
-        type = "macvlan";
-        config = {
-          parent = "eth0";
-          vlan = 103;
-        };
-      };
+      networks = [
+        {
+          name = "default";
+          type = "macvlan";
+          config = {
+            parent = "eth0";
+            vlan = 103;
+          };
+        }
+        {
+          name = "isolated";
+          type = "macvlan";
+          config = {
+            parent = "eth0";
+            vlan = 104;
+          };
+        }
+      ];
       profiles = lib.singleton {
         name = "default";
         devices = {
