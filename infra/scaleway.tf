@@ -323,17 +323,21 @@ resource "scaleway_job_trigger" "rclone" {
   }
 }
 
-resource "scaleway_cockpit_token" "victoriametrics_par" {
-  project_id = scaleway_account_project.storage.id
-  name       = "victoriametrics-par"
+resource "scaleway_iam_application" "victoriametrics" {
+  name = "victoriametrics"
+}
 
-  region = module.nichi_backup_par.region
+resource "scaleway_iam_policy" "victoriametrics" {
+  application_id = scaleway_iam_application.victoriametrics.id
 
-  scopes {
-    query_metrics = true
-    write_metrics = false
-    write_logs    = false
+  rule {
+    project_ids          = [scaleway_account_project.storage.id]
+    permission_set_names = ["ObservabilityReadOnly"]
   }
+}
+
+resource "scaleway_iam_api_key" "victoriametrics" {
+  application_id = scaleway_iam_application.victoriametrics.id
 }
 
 data "scaleway_cockpit_source" "metrics_par" {

@@ -193,10 +193,9 @@ in
           honor_labels = true;
           scheme = "https";
           metrics_path = "/federate";
-          authorization = {
-            type = "Bearer";
-            credentials = "%{SCW_COCKPIT_PAR_SECRET_KEY}";
-          };
+          headers = [
+            "X-Auth-Token: %{SCW_COCKPIT_PAR_SECRET_KEY}"
+          ];
           params."match[]" = [ ''{region="fr-par"}'' ];
           static_configs = [
             { targets = [ "%{SCW_COCKPIT_PAR_URL}" ]; }

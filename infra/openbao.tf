@@ -9,7 +9,7 @@ resource "vault_kv_secret_v2" "scaleway_cockpit_par" {
   name  = "scaleway_cockpit_par"
   data_json = jsonencode(
     {
-      secret_key = scaleway_cockpit_token.victoriametrics_par.secret_key
+      secret_key = scaleway_iam_api_key.victoriametrics.secret_key
       url        = data.scaleway_cockpit_source.metrics_par.url
     }
   )
