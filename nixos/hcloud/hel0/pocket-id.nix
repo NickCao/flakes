@@ -20,6 +20,8 @@
       # External services
       VERSION_CHECK_DISABLED = true;
       ANALYTICS_DISABLED = true;
+      # General
+      ALLOW_OWN_ACCOUNT_EDIT = false;
       # Features
       ENABLED_FEATURES = builtins.toJSON [
         "cimd"
