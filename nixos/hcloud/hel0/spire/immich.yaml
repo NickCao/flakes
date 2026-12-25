@@ -4,4 +4,4 @@ spec:
   parentID: spiffe://nichi.link/subframe
   spiffeID: spiffe://nichi.link/immich
   selectors:
-    - systemd:id:immich-server-prestart.service
+    - systemd:id:immich-server-credentials.service

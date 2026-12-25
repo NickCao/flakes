@@ -1,41 +1,15 @@
 { lib, config, ... }: {
-  systemd.services.immich-server-prestart = {
-    before = [ config.systemd.services.immich-server.name ];
-    partOf = [ config.systemd.services.immich-server.name ];
-    requiredBy = [ config.systemd.services.immich-server.name ];
-    environment.HOME = "%t/immich-server-prestart";
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      DynamicUser = true;
-      RuntimeDirectoryMode = "0700";
-      RuntimeDirectory = [ "immich-server-prestart" ];
-      CapabilityBoundingSet = [ "" ];
-      SystemCallFilter = [ "@system-service" ];
-      UMask = "0077";
-      RestrictNamespaces = true;
-    };
-    script = config.lib.openbao.mkAgent {
-      role = "immich";
-      runtimeDir = "/run/immich-server-prestart";
-      templates = [
-        {
-          destination = "/run/immich-server-prestart/client_id";
-          contents = ''
-            {{- with secret "secrets/immich_oidc" -}}
-            {{- .Data.data.client_id -}}
-            {{- end -}}
-          '';
-        }
-        {
-          destination = "/run/immich-server-prestart/client_secret";
-          contents = ''
-            {{- with secret "secrets/immich_oidc" -}}
-            {{- .Data.data.client_secret -}}
-            {{- end -}}
-          '';
-        }
-      ];
+  cloud.credentials.immich-server = {
+    role = "immich";
+    templates = {
+      client_id = {
+        secret = "secrets/immich_oidc";
+        key = "client_id";
+      };
+      client_secret = {
+        secret = "secrets/immich_oidc";
+        key = "client_secret";
+      };
     };
   };
 
@@ -48,8 +22,8 @@
         enabled = true;
         autoLaunch = true;
         autoRegister = false;
-        clientId._secret = "/run/immich-server-prestart/client_id";
-        clientSecret._secret = "/run/immich-server-prestart/client_secret";
+        clientId._secret = config.cloud.credentials.immich-server.templates.client_id.path;
+        clientSecret._secret = config.cloud.credentials.immich-server.templates.client_secret.path;
         issuerUrl = "https://auth.nichi.co";
       };
       passkey = {

@@ -10,6 +10,7 @@
         (import ./ghostunnel.nix)
         (import ./metrics)
         (import ./cloud/services.nix)
+        (import ./cloud/credentials.nix)
         (import ./gravity)
         (import ./backup)
         (import ./stalwart.nix)
