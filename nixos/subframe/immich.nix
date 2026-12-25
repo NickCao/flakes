@@ -1,9 +1,58 @@
-{ lib, ... }: {
+{ lib, config, ... }: {
+  systemd.services.immich-server-prestart = {
+    before = [ config.systemd.services.immich-server.name ];
+    wantedBy = [ config.systemd.services.immich-server.name ];
+    environment.HOME = "%t/immich-server-prestart";
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      DynamicUser = true;
+      RuntimeDirectory = [ "immich-server-prestart" ];
+    };
+    script = config.lib.openbao.mkAgent {
+      role = "immich";
+      runtimeDir = "/run/immich-server-prestart";
+      templates = [
+        {
+          destination = "/run/immich-server-prestart/client_id";
+          contents = ''
+            {{- with secret "secrets/immich_oidc" -}}
+            {{- .Data.data.client_id -}}
+            {{- end -}}
+          '';
+        }
+        {
+          destination = "/run/immich-server-prestart/client_secret";
+          contents = ''
+            {{- with secret "secrets/immich_oidc" -}}
+            {{- .Data.data.client_secret -}}
+            {{- end -}}
+          '';
+        }
+      ];
+    };
+  };
+
   services.immich = {
     enable = true;
     host = "127.0.0.1";
     port = 2283;
-    settings = { };
+    settings = {
+      oauth = {
+        enabled = true;
+        autoLaunch = false;
+        autoRegister = false;
+        clientId._secret = "/run/immich-server-prestart/client_id";
+        clientSecret._secret = "/run/immich-server-prestart/client_secret";
+        issuerUrl = "https://auth.nichi.co";
+      };
+      passkey = {
+        enabled = false;
+      };
+      passwordLogin = {
+        enabled = false;
+      };
+    };
     environment = { };
   };
 
