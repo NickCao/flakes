@@ -53,6 +53,7 @@
         };
         serviceConfig = {
           Type = "oneshot";
+          TimeoutStartSec = "1min";
           RemainAfterExit = true;
           DynamicUser = true;
           RuntimeDirectoryMode = "0700";
