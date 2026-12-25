@@ -178,6 +178,8 @@ in
             ];
           };
           upstream_oauth2 = {
+            # Users cannot yet link/unlink multiple IdPs to their account self-service
+            # https://github.com/element-hq/matrix-authentication-service/issues/3244
             providers = [
               {
                 id = "01MANFDSQB9CHDYTYMVPHWC67X";
