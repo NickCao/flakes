@@ -3,11 +3,11 @@
     role = "immich";
     templates = {
       client_id = {
-        secret = "secrets/immich_oidc";
+        secret = "secrets/immich";
         key = "client_id";
       };
       client_secret = {
-        secret = "secrets/immich_oidc";
+        secret = "secrets/immich";
         key = "client_secret";
       };
     };

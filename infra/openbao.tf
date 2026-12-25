@@ -62,17 +62,6 @@ resource "vault_kv_secret_v2" "gravity" {
   )
 }
 
-resource "vault_kv_secret_v2" "immich_oidc" {
-  mount = vault_mount.secrets.path
-  name  = "immich_oidc"
-  data_json = jsonencode(
-    {
-      client_id     = pocketid_client.immich.id
-      client_secret = pocketid_client.immich.client_secret
-    }
-  )
-}
-
 resource "vault_policy" "restic" {
   name = "restic"
 
@@ -183,24 +172,13 @@ resource "vault_jwt_auth_backend_role" "gravity" {
   token_policies = [vault_policy.gravity.name]
 }
 
-resource "vault_policy" "immich" {
-  name = "immich"
-
-  policy = <<EOT
-path "${vault_kv_secret_v2.immich_oidc.path}" {
-  capabilities = ["read"]
-}
-EOT
-}
-
-resource "vault_jwt_auth_backend_role" "immich" {
-  role_name       = "immich"
-  role_type       = "jwt"
-  user_claim      = "sub"
-  bound_audiences = ["openbao"]
-  bound_subject   = "spiffe://nichi.link/immich"
-
-  backend = "spiffe"
-
-  token_policies = [vault_policy.immich.name]
+module "immich" {
+  source = "./modules/openbao_secret"
+  mount  = vault_mount.secrets.path
+  name   = "immich"
+  data = {
+    client_id     = pocketid_client.immich.id
+    client_secret = pocketid_client.immich.client_secret
+  }
+  subject = "spiffe://nichi.link/immich"
 }
