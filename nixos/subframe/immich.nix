@@ -8,7 +8,12 @@
       Type = "oneshot";
       RemainAfterExit = true;
       DynamicUser = true;
+      RuntimeDirectoryMode = "0700";
       RuntimeDirectory = [ "immich-server-prestart" ];
+      CapabilityBoundingSet = [ "" ];
+      SystemCallFilter = [ "@system-service" ];
+      UMask = "0077";
+      RestrictNamespaces = true;
     };
     script = config.lib.openbao.mkAgent {
       role = "immich";
