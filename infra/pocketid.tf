@@ -66,3 +66,13 @@ resource "pocketid_client" "openbao" {
     pocketid_group.trusted.id,
   ]
 }
+
+resource "pocketid_client" "matrix_authentication_service" {
+  name = "Matrix Authentication Service"
+
+  callback_urls = [
+    "https://matrix-auth.nichi.co/upstream/callback/01MANFDSQB9CHDYTYMVPHWC67X"
+  ]
+
+  backchannel_logout_url = "https://matrix-auth.nichi.co/upstream/backchannel-logout/01MANFDSQB9CHDYTYMVPHWC67X"
+}

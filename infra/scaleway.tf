@@ -328,6 +328,7 @@ resource "scaleway_iam_application" "victoriametrics" {
 }
 
 resource "scaleway_iam_policy" "victoriametrics" {
+  name           = "victoriametrics"
   application_id = scaleway_iam_application.victoriametrics.id
 
   rule {
