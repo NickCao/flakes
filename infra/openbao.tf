@@ -172,7 +172,7 @@ resource "vault_jwt_auth_backend_role" "gravity" {
   token_policies = [vault_policy.gravity.name]
 }
 
-module "immich" {
+module "vault_immich" {
   source = "./modules/openbao_secret"
   mount  = vault_mount.secrets.path
   name   = "immich"
@@ -181,4 +181,15 @@ module "immich" {
     client_secret = pocketid_client.immich.client_secret
   }
   subject = "spiffe://nichi.link/immich"
+}
+
+module "vault_matrix_authentication_service" {
+  source = "./modules/openbao_secret"
+  mount  = vault_mount.secrets.path
+  name   = "matrix-authentication-service"
+  data = {
+    client_id     = pocketid_client.matrix_authentication_service.id
+    client_secret = pocketid_client.matrix_authentication_service.client_secret
+  }
+  subject = "spiffe://nichi.link/matrix-authentication-service"
 }

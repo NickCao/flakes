@@ -71,7 +71,8 @@ resource "pocketid_client" "openbao" {
 }
 
 resource "pocketid_client" "matrix_authentication_service" {
-  name = "Matrix Authentication Service"
+  name      = "Matrix Authentication Service"
+  client_id = "matrix-authentication-service" # BUG: changing client_id does not trigger recreation
 
   logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/matrix.svg"
   dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/matrix-light.svg"
