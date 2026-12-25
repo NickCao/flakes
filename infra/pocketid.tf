@@ -96,4 +96,8 @@ resource "pocketid_client" "immich" {
   ]
 
   backchannel_logout_url = "https://immich.nichi.co/api/oauth/backchannel-logout"
+
+  allowed_user_groups = [
+    pocketid_group.trusted.id,
+  ]
 }

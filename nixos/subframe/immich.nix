@@ -1,7 +1,8 @@
 { lib, config, ... }: {
   systemd.services.immich-server-prestart = {
     before = [ config.systemd.services.immich-server.name ];
-    wantedBy = [ config.systemd.services.immich-server.name ];
+    partOf = [ config.systemd.services.immich-server.name ];
+    requiredBy = [ config.systemd.services.immich-server.name ];
     environment.HOME = "%t/immich-server-prestart";
     serviceConfig = {
       Type = "oneshot";
@@ -40,7 +41,7 @@
     settings = {
       oauth = {
         enabled = true;
-        autoLaunch = false;
+        autoLaunch = true;
         autoRegister = false;
         clientId._secret = "/run/immich-server-prestart/client_id";
         clientSecret._secret = "/run/immich-server-prestart/client_secret";

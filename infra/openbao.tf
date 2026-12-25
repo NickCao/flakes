@@ -67,8 +67,8 @@ resource "vault_kv_secret_v2" "immich_oidc" {
   name  = "immich_oidc"
   data_json = jsonencode(
     {
-      client_id     = pocketid_client.openbao.id
-      client_secret = pocketid_client.openbao.client_secret
+      client_id     = pocketid_client.immich.id
+      client_secret = pocketid_client.immich.client_secret
     }
   )
 }
