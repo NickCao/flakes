@@ -57,6 +57,9 @@ resource "pocketid_api" "mail_nichi_co" {
 resource "pocketid_client" "openbao" {
   name = "OpenBao"
 
+  logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/openbao.svg"
+  dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/openbao-light.svg"
+
   callback_urls = [
     "http://localhost:8250/oidc/callback",
     "http://127.0.0.1:8200/ui/vault/auth/oidc/oidc/callback"
@@ -69,6 +72,9 @@ resource "pocketid_client" "openbao" {
 
 resource "pocketid_client" "matrix_authentication_service" {
   name = "Matrix Authentication Service"
+
+  logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/matrix.svg"
+  dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/matrix-light.svg"
 
   callback_urls = [
     "https://matrix-auth.nichi.co/upstream/callback/01MANFDSQB9CHDYTYMVPHWC67X"
