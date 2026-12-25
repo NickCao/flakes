@@ -82,3 +82,18 @@ resource "pocketid_client" "matrix_authentication_service" {
 
   backchannel_logout_url = "https://matrix-auth.nichi.co/upstream/backchannel-logout/01MANFDSQB9CHDYTYMVPHWC67X"
 }
+
+resource "pocketid_client" "immich" {
+  name = "Immich"
+
+  logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/immich.svg"
+  dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/immich-light.svg"
+
+  callback_urls = [
+    "app.immich:///oauth-callback",
+    "https://immich.nichi.co/auth/login",
+    "https://immich.nichi.co/user-settings"
+  ]
+
+  backchannel_logout_url = "https://immich.nichi.co/api/oauth/backchannel-logout"
+}
