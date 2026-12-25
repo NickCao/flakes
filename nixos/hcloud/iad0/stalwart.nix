@@ -401,7 +401,7 @@ in
         };
         body = builtins.toJSON {
           client_id = "https://${host}/oauth-clients/thunderbird.json";
-          client_name = "Thunderbird";
+          client_name = "Thunderbird (${base})";
           redirect_uris = [
             "http://localhost"
           ];
