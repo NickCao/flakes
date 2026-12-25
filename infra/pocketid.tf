@@ -2,31 +2,31 @@ locals {
   stalwart_permissions = {
     "urn:ietf:params:oauth:scope:mail" = {
       name                     = "Email"
-      allowed_for_cimd_clients = true
+      allowed_for_cimd_clients = false
     }
     "urn:ietf:params:oauth:scope:contacts" = {
       name                     = "Contacts"
-      allowed_for_cimd_clients = true
+      allowed_for_cimd_clients = false
     }
     "urn:ietf:params:oauth:scope:calendars" = {
       name                     = "Calendars"
-      allowed_for_cimd_clients = true
+      allowed_for_cimd_clients = false
     }
     "urn:ietf:params:oauth:scope:files" = {
       name                     = "Files"
-      allowed_for_cimd_clients = true
+      allowed_for_cimd_clients = false
     }
     "urn:stalwart:oauth:scope:security" = {
       name                     = "Stalwart security settings"
-      allowed_for_cimd_clients = true
+      allowed_for_cimd_clients = false
     }
     "urn:stalwart:oauth:scope:settings" = {
       name                     = "Stalwart settings"
-      allowed_for_cimd_clients = true
+      allowed_for_cimd_clients = false
     }
     "urn:stalwart:oauth:scope:full" = {
       name                     = "Stalwart full access"
-      allowed_for_cimd_clients = true
+      allowed_for_cimd_clients = false
     }
   }
 }
@@ -40,7 +40,7 @@ resource "pocketid_api" "mail_scp_link" {
   name     = "Stalwart (mail.scp.link)"
   resource = "https://mail.scp.link"
 
-  allow_cimd_clients = true
+  allow_cimd_clients = false
 
   permissions = local.stalwart_permissions
 }
@@ -49,7 +49,7 @@ resource "pocketid_api" "mail_nichi_co" {
   name     = "Stalwart (mail.nichi.co)"
   resource = "https://mail.nichi.co"
 
-  allow_cimd_clients = true
+  allow_cimd_clients = false
 
   permissions = local.stalwart_permissions
 }
@@ -57,7 +57,7 @@ resource "pocketid_api" "mail_nichi_co" {
 resource "pocketid_client" "openbao" {
   name = "OpenBao"
 
-  logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/openbao.svg"
+  logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/openbao.svg"
   dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/openbao-light.svg"
 
   callback_urls = [
@@ -73,7 +73,7 @@ resource "pocketid_client" "openbao" {
 resource "pocketid_client" "matrix_authentication_service" {
   name = "Matrix Authentication Service"
 
-  logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/matrix.svg"
+  logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/matrix.svg"
   dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/matrix-light.svg"
 
   callback_urls = [
