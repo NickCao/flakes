@@ -9,6 +9,19 @@ variable "name" {
 variable "data" {
   type      = any
   sensitive = true
+  default   = null
+}
+
+variable "data_wo_version" {
+  type    = number
+  default = null
+}
+
+variable "data_wo" {
+  type      = any
+  sensitive = true
+  ephemeral = true
+  default   = null
 }
 
 variable "subject" {
@@ -29,10 +42,12 @@ terraform {
 }
 
 resource "vault_kv_secret_v2" "main" {
-  mount               = var.mount
-  name                = var.name
-  delete_all_versions = true
-  data_json           = jsonencode(var.data)
+  mount                = var.mount
+  name                 = var.name
+  delete_all_versions  = true
+  data_json            = var.data == null ? null : jsonencode(var.data)
+  data_json_wo_version = var.data_wo_version
+  data_json_wo         = var.data_wo == null ? null : jsonencode(var.data_wo)
 }
 
 resource "vault_policy" "main" {
