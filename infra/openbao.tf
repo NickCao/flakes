@@ -9,158 +9,54 @@ resource "vault_kv_secret_backend_v2" "secrets" {
   max_versions = 1
 }
 
-resource "vault_kv_secret_v2" "scaleway_cockpit_par" {
-  mount               = vault_kv_secret_backend_v2.secrets.mount
-  name                = "scaleway_cockpit_par"
-  delete_all_versions = true
-  data_json = jsonencode(
-    {
-      secret_key = scaleway_iam_api_key.victoriametrics.secret_key
-      url        = data.scaleway_cockpit_source.metrics_par.url
-    }
-  )
+module "vault_victoriametrics" {
+  source      = "./modules/openbao_secret"
+  mount       = vault_kv_secret_backend_v2.secrets.mount
+  name        = "victoriametrics"
+  secret_name = "scaleway_cockpit_par"
+  data = {
+    secret_key = scaleway_iam_api_key.victoriametrics.secret_key
+    url        = data.scaleway_cockpit_source.metrics_par.url
+  }
+  subject = "spiffe://nichi.link/victoriametrics-scrape"
 }
 
-resource "vault_kv_secret_v2" "scaleway_iam_restic" {
-  mount               = vault_kv_secret_backend_v2.secrets.mount
-  name                = "scaleway_iam_restic"
-  delete_all_versions = true
-  data_json = jsonencode(
-    {
-      api_endpoint = module.nichi_backup_ams.api_endpoint
-      name         = module.nichi_backup_ams.name
-      access_key   = scaleway_iam_api_key.restic.access_key
-      secret_key   = scaleway_iam_api_key.restic.secret_key
-    }
-  )
+module "vault_restic" {
+  source      = "./modules/openbao_secret"
+  mount       = vault_kv_secret_backend_v2.secrets.mount
+  name        = "restic"
+  secret_name = "scaleway_iam_restic"
+  data = {
+    api_endpoint = module.nichi_backup_ams.api_endpoint
+    name         = module.nichi_backup_ams.name
+    access_key   = scaleway_iam_api_key.restic.access_key
+    secret_key   = scaleway_iam_api_key.restic.secret_key
+  }
+  subject = "spiffe://nichi.link/restic"
 }
 
-resource "vault_kv_secret_v2" "scaleway_iam_litestream" {
-  mount               = vault_kv_secret_backend_v2.secrets.mount
-  name                = "scaleway_iam_litestream"
-  delete_all_versions = true
-  data_json = jsonencode(
-    {
-      access_key = scaleway_iam_api_key.litestream.access_key
-      secret_key = scaleway_iam_api_key.litestream.secret_key
-    }
-  )
+module "vault_litestream" {
+  source      = "./modules/openbao_secret"
+  mount       = vault_kv_secret_backend_v2.secrets.mount
+  name        = "litestream"
+  secret_name = "scaleway_iam_litestream"
+  data = {
+    access_key = scaleway_iam_api_key.litestream.access_key
+    secret_key = scaleway_iam_api_key.litestream.secret_key
+  }
+  subject = "spiffe://nichi.link/litestream"
 }
 
-resource "vault_kv_secret_v2" "vultr_bgp_password" {
-  mount                = vault_kv_secret_backend_v2.secrets.mount
-  name                 = "vultr_bgp_password"
-  delete_all_versions  = true
-  data_json_wo_version = 3
-  data_json_wo = jsonencode(
-    {
-      password = local.secrets.vultr.bgp_password
-    }
-  )
-}
-
-resource "vault_policy" "restic" {
-  name = "restic"
-
-  policy = <<EOT
-path "${vault_kv_secret_v2.scaleway_iam_restic.path}" {
-  capabilities = ["read"]
-}
-EOT
-}
-
-resource "vault_jwt_auth_backend_role" "restic" {
-  role_name       = "restic"
-  role_type       = "jwt"
-  user_claim      = "sub"
-  bound_audiences = ["openbao"]
-  bound_subject   = "spiffe://nichi.link/restic"
-
-  backend = "spiffe"
-
-  token_policies = [vault_policy.restic.name]
-
-  token_ttl               = 300
-  token_max_ttl           = 300
-  token_no_default_policy = true
-}
-
-resource "vault_policy" "litestream" {
-  name = "litestream"
-
-  policy = <<EOT
-path "${vault_kv_secret_v2.scaleway_iam_litestream.path}" {
-  capabilities = ["read"]
-}
-EOT
-}
-
-resource "vault_jwt_auth_backend_role" "litestream" {
-  role_name       = "litestream"
-  role_type       = "jwt"
-  user_claim      = "sub"
-  bound_audiences = ["openbao"]
-  bound_subject   = "spiffe://nichi.link/litestream"
-
-  backend = "spiffe"
-
-  token_policies = [vault_policy.litestream.name]
-
-  token_ttl               = 300
-  token_max_ttl           = 300
-  token_no_default_policy = true
-}
-
-resource "vault_policy" "victoriametrics" {
-  name = "victoriametrics"
-
-  policy = <<EOT
-path "${vault_kv_secret_v2.scaleway_cockpit_par.path}" {
-  capabilities = ["read"]
-}
-EOT
-}
-
-resource "vault_jwt_auth_backend_role" "victoriametrics" {
-  role_name       = "victoriametrics"
-  role_type       = "jwt"
-  user_claim      = "sub"
-  bound_audiences = ["openbao"]
-  bound_subject   = "spiffe://nichi.link/victoriametrics-scrape"
-
-  backend = "spiffe"
-
-  token_policies = [vault_policy.victoriametrics.name]
-
-  token_ttl               = 300
-  token_max_ttl           = 300
-  token_no_default_policy = true
-}
-
-resource "vault_policy" "bgp" {
-  name = "bgp"
-
-  policy = <<EOT
-path "${vault_kv_secret_v2.vultr_bgp_password.path}" {
-  capabilities = ["read"]
-}
-EOT
-}
-
-resource "vault_jwt_auth_backend_role" "bgp" {
-  role_name       = "bgp"
-  role_type       = "jwt"
-  user_claim      = "sub"
-  bound_audiences = ["openbao"]
-  bound_subject   = "spiffe://nichi.link/bgp"
-
-  backend = "spiffe"
-
-  token_policies = [vault_policy.bgp.name]
-
-  token_ttl               = 300
-  token_max_ttl           = 300
-  token_no_default_policy = true
+module "vault_bgp" {
+  source          = "./modules/openbao_secret"
+  mount           = vault_kv_secret_backend_v2.secrets.mount
+  name            = "bgp"
+  secret_name     = "vultr_bgp_password"
+  data_wo_version = 3
+  data_wo = {
+    password = local.secrets.vultr.bgp_password
+  }
+  subject = "spiffe://nichi.link/bgp"
 }
 
 module "vault_gravity" {

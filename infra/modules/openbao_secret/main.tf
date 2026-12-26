@@ -6,6 +6,11 @@ variable "name" {
   type = string
 }
 
+variable "secret_name" {
+  type    = string
+  default = null
+}
+
 variable "data" {
   type      = any
   sensitive = true
@@ -43,7 +48,7 @@ terraform {
 
 resource "vault_kv_secret_v2" "main" {
   mount                = var.mount
-  name                 = var.name
+  name                 = coalesce(var.secret_name, var.name)
   delete_all_versions  = true
   data_json            = var.data == null ? null : jsonencode(var.data)
   data_json_wo_version = var.data_wo_version
