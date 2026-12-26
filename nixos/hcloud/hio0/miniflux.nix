@@ -52,6 +52,10 @@ in
       OAUTH2_REDIRECT_URL = "${baseURL}/oauth2/oidc/callback";
       OAUTH2_USER_CREATION = 1;
 
+      OAUTH2_ADDITIONAL_SCOPES = "groups";
+      OAUTH2_GROUP_CLAIM = "groups";
+      OAUTH2_ADMIN_GROUP = "admins";
+
       OAUTH2_CLIENT_ID_FILE = "/run/credentials/${config.systemd.services.miniflux.name}/client_id";
       OAUTH2_CLIENT_SECRET_FILE = "/run/credentials/${config.systemd.services.miniflux.name}/client_secret";
     };

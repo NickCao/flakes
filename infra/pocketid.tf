@@ -31,6 +31,11 @@ locals {
   }
 }
 
+resource "pocketid_group" "admins" {
+  name          = "admins"
+  friendly_name = "Admins"
+}
+
 resource "pocketid_group" "trusted" {
   name          = "trusted"
   friendly_name = "Trusted"
