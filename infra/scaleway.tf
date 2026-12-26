@@ -38,6 +38,61 @@ locals {
       ]
     }
   }
+
+  restic_object_statements = [
+    for host, app in scaleway_iam_application.restic : {
+      Sid : "ResticObjects${host}",
+      Effect : "Allow",
+      Principal : { SCW : ["application_id:${app.id}"] },
+      Action : [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject",
+        "s3:AbortMultipartUpload",
+      ],
+      Resource : ["${module.nichi_backup_ams.name}/hosts/${host}/*"],
+    }
+  ]
+
+  backup_ams_statements = concat([
+    merge(local.statement_user, {
+      Resource : [
+        module.nichi_backup_ams.name,
+        "${module.nichi_backup_ams.name}/*"
+      ],
+    }),
+    {
+      Sid : "Rclone",
+      # https://rclone.org/s3/#s3-permissions
+      Action : [
+        "s3:ListBucket",
+        "s3:GetObject",
+      ],
+      Effect : "Allow",
+      Principal : {
+        SCW : [
+          "application_id:${scaleway_iam_application.rclone.id}"
+        ]
+      },
+      Resource : [
+        module.nichi_backup_ams.name,
+        "${module.nichi_backup_ams.name}/*"
+      ],
+    },
+    # Share listing under hosts/ to fit Scaleway's statement limit.
+    {
+      Sid : "ResticList",
+      Effect : "Allow",
+      Principal : {
+        SCW : [for app in scaleway_iam_application.restic : "application_id:${app.id}"]
+      },
+      Action : ["s3:ListBucket"],
+      Resource : [module.nichi_backup_ams.name],
+      Condition : {
+        StringLike : { "s3:prefix" : "hosts/*" }
+      }
+    },
+  ], local.restic_object_statements)
 }
 
 resource "scaleway_object_bucket_policy" "nichi_backup_ams" {
@@ -47,54 +102,15 @@ resource "scaleway_object_bucket_policy" "nichi_backup_ams" {
   policy = jsonencode({
     Version : "2023-04-17",
     Id : "NichiBackupAmsBucketPolicy",
-    Statement : [
-      merge(local.statement_user, {
-        Resource : [
-          module.nichi_backup_ams.name,
-          "${module.nichi_backup_ams.name}/*"
-        ],
-      }),
-      {
-        Sid : "Rclone",
-        # https://rclone.org/s3/#s3-permissions
-        Action : [
-          "s3:ListBucket",
-          "s3:GetObject",
-        ],
-        Effect : "Allow",
-        Principal : {
-          SCW : [
-            "application_id:${scaleway_iam_application.rclone.id}"
-          ]
-        },
-        Resource : [
-          module.nichi_backup_ams.name,
-          "${module.nichi_backup_ams.name}/*"
-        ],
-      },
-      {
-        Sid : "Restic",
-        # https://rclone.org/s3/#s3-permissions
-        Action : [
-          "s3:ListBucket",
-          "s3:DeleteObject",
-          "s3:GetObject",
-          "s3:PutObject",
-          "s3:PutObjectAcl"
-        ],
-        Effect : "Allow",
-        Principal : {
-          SCW : [
-            "application_id:${scaleway_iam_application.restic.id}"
-          ]
-        },
-        Resource : [
-          module.nichi_backup_ams.name,
-          "${module.nichi_backup_ams.name}/*"
-        ],
-      }
-    ]
+    Statement : local.backup_ams_statements
   })
+
+  lifecycle {
+    precondition {
+      condition     = length(local.backup_ams_statements) <= 10
+      error_message = "The Amsterdam backup bucket policy has ${length(local.backup_ams_statements)} statements. Scaleway allows at most 10 per bucket."
+    }
+  }
 }
 
 resource "scaleway_object_bucket_policy" "nichi_backup_par" {
@@ -189,20 +205,32 @@ resource "scaleway_object_bucket_policy" "nichi_litestream_par" {
 }
 
 resource "scaleway_iam_application" "restic" {
-  name = "restic"
+  for_each = toset(concat(keys(local.hnodes), ["mainframe"]))
+  name     = "restic-${each.key}"
+}
+
+resource "scaleway_iam_group" "restic" {
+  name            = "restic"
+  application_ids = [for app in scaleway_iam_application.restic : app.id]
 }
 
 resource "scaleway_iam_policy" "restic" {
-  name           = "restic"
-  application_id = scaleway_iam_application.restic.id
+  name     = "restic"
+  group_id = scaleway_iam_group.restic.id
+
   rule {
-    project_ids          = [scaleway_account_project.storage.id]
-    permission_set_names = ["ObjectStorageFullAccess"]
+    project_ids = [scaleway_account_project.storage.id]
+    permission_set_names = [
+      "ObjectStorageObjectsRead",
+      "ObjectStorageObjectsWrite",
+      "ObjectStorageObjectsDelete",
+    ]
   }
 }
 
 resource "scaleway_iam_api_key" "restic" {
-  application_id     = scaleway_iam_application.restic.id
+  for_each           = scaleway_iam_application.restic
+  application_id     = each.value.id
   default_project_id = scaleway_account_project.storage.id
 }
 

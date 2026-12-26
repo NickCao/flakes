@@ -9,32 +9,39 @@
 let
   inherit (config.services.spire.server.settings.server.federation) bundle_endpoint;
   yaml = pkgs.formats.yaml { };
+  mkManifest =
+    name: spec:
+    lib.nameValuePair "${name}.yaml" (
+      yaml.generate "${name}.yaml" {
+        apiVersion = "spire.spiffe.io/v1alpha1";
+        kind = "ClusterStaticEntry";
+        inherit spec;
+      }
+    );
   mkNodeManifest =
     name: node: spiffeID:
-    yaml.generate name {
-      apiVersion = "spire.spiffe.io/v1alpha1";
-      kind = "ClusterStaticEntry";
-      spec = {
-        parentID = "spiffe://nichi.link/spire/server";
-        inherit spiffeID;
-        selectors = [ "http_challenge:hostname:${node.fqdn}" ];
-      };
+    mkManifest name {
+      parentID = "spiffe://nichi.link/spire/server";
+      inherit spiffeID;
+      selectors = [ "http_challenge:hostname:${node.fqdn}" ];
     };
   anyManifests = lib.mapAttrs' (
-    name: node:
-    lib.nameValuePair "${name}.yaml" (mkNodeManifest "${name}.yaml" node "spiffe://nichi.link/any")
+    name: node: mkNodeManifest name node "spiffe://nichi.link/any"
   ) data.nodes;
   tagManifests = lib.concatMapAttrs (
     name: node:
     lib.listToAttrs (
-      map (
-        tag:
-        lib.nameValuePair "tag-${tag}-${name}.yaml" (
-          mkNodeManifest "tag-${tag}-${name}.yaml" node "spiffe://nichi.link/tags/${tag}"
-        )
-      ) node.tags
+      map (tag: mkNodeManifest "tag-${tag}-${name}" node "spiffe://nichi.link/tags/${tag}") node.tags
     )
   ) data.nodes;
+  resticManifests = lib.mapAttrs' (
+    name: node:
+    mkManifest "restic-${name}" {
+      parentID = "spiffe://nichi.link/spire/agent/http_challenge/${node.fqdn}";
+      spiffeID = "spiffe://nichi.link/restic-${name}";
+      selectors = [ "systemd:id:restic-backups-persist.service" ];
+    }
+  ) (lib.filterAttrs (_: node: builtins.elem "hetzner" node.tags) data.nodes);
 in
 {
   services.spire.server = {
@@ -129,6 +136,7 @@ in
           lib.mapAttrs (name: _: ./spire + "/${name}") (builtins.readDir ./spire)
           // anyManifests
           // tagManifests
+          // resticManifests
         );
       })
     ];

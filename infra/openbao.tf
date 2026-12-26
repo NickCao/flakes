@@ -22,17 +22,15 @@ module "vault_victoriametrics" {
 }
 
 module "vault_restic" {
-  source      = "./modules/openbao_secret"
-  mount       = vault_kv_secret_backend_v2.secrets.mount
-  name        = "restic"
-  secret_name = "scaleway_iam_restic"
+  source   = "./modules/openbao_secret"
+  for_each = scaleway_iam_application.restic
+  mount    = vault_kv_secret_backend_v2.secrets.mount
+  name     = each.value.name
   data = {
-    api_endpoint = module.nichi_backup_ams.api_endpoint
-    name         = module.nichi_backup_ams.name
-    access_key   = scaleway_iam_api_key.restic.access_key
-    secret_key   = scaleway_iam_api_key.restic.secret_key
+    access_key = scaleway_iam_api_key.restic[each.key].access_key
+    secret_key = scaleway_iam_api_key.restic[each.key].secret_key
   }
-  subject = "spiffe://nichi.link/restic"
+  subject = "spiffe://nichi.link/${each.value.name}"
 }
 
 module "vault_litestream" {
