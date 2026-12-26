@@ -28,6 +28,12 @@ data "scaleway_iam_user" "nickcao" {
 }
 
 locals {
+  storage_object_permissions = [
+    "ObjectStorageObjectsRead",
+    "ObjectStorageObjectsWrite",
+    "ObjectStorageObjectsDelete",
+  ]
+
   statement_user = {
     Sid : "User",
     Action : "*",
@@ -175,10 +181,8 @@ resource "scaleway_object_bucket_policy" "nichi_litestream_par" {
             "application_id:${scaleway_iam_application.litestream.id}"
           ]
         },
-        Action : [
-          "s3:GetBucketLocation",
-          "s3:ListBucket",
-        ],
+        # Litestream uses an explicit region and endpoint, so it skips GetBucketLocation.
+        Action : ["s3:ListBucket"],
         Resource : [
           module.nichi_litestream_par.name,
         ],
@@ -219,12 +223,8 @@ resource "scaleway_iam_policy" "restic" {
   group_id = scaleway_iam_group.restic.id
 
   rule {
-    project_ids = [scaleway_account_project.storage.id]
-    permission_set_names = [
-      "ObjectStorageObjectsRead",
-      "ObjectStorageObjectsWrite",
-      "ObjectStorageObjectsDelete",
-    ]
+    project_ids          = [scaleway_account_project.storage.id]
+    permission_set_names = local.storage_object_permissions
   }
 }
 
@@ -243,7 +243,7 @@ resource "scaleway_iam_policy" "litestream" {
   application_id = scaleway_iam_application.litestream.id
   rule {
     project_ids          = [scaleway_account_project.storage.id]
-    permission_set_names = ["ObjectStorageFullAccess"]
+    permission_set_names = local.storage_object_permissions
   }
 }
 
@@ -261,7 +261,7 @@ resource "scaleway_iam_policy" "rclone" {
   application_id = scaleway_iam_application.rclone.id
   rule {
     project_ids          = [scaleway_account_project.storage.id]
-    permission_set_names = ["ObjectStorageFullAccess"]
+    permission_set_names = local.storage_object_permissions
   }
 }
 
