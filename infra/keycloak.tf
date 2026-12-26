@@ -30,7 +30,7 @@ resource "keycloak_openid_client" "mastodon" {
 }
 
 # https://element-hq.github.io/matrix-authentication-service/setup/sso.html#keycloak
-resource "keycloak_openid_client" "matrix-authentication-service" {
+resource "keycloak_openid_client" "matrix_authentication_service" {
   realm_id    = keycloak_realm.nichi.id
   client_id   = "matrix-authentication-service"
   name        = "Matrix Authentication Service"

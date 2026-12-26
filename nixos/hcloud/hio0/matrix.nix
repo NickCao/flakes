@@ -95,8 +95,6 @@ in
         owner = config.systemd.services.matrix-synapse.serviceConfig.User;
         restartUnits = [ config.systemd.services.matrix-synapse.name ];
       };
-      "matrix-authentication-service/oidc-client-secret" = { };
-      "matrix-authentication-service/pocket-id-client-secret" = { };
       "matrix-authentication-service/keys/kwwU9cVvV2" = { };
       "matrix-authentication-service/keys/F3NNQzLmt4" = { };
       "matrix-authentication-service/keys/f6A0kQMjmd" = { };
@@ -112,6 +110,20 @@ in
     EnvironmentFile = [
       config.sops.secrets.matrix-synapse-s3.path
     ];
+  };
+
+  cloud.credentials.matrix-authentication-service = {
+    role = "matrix-authentication-service";
+    templates = {
+      client_secret = {
+        secret = "secrets/matrix-authentication-service";
+        key = "client_secret";
+      };
+      keycloak_client_secret = {
+        secret = "secrets/matrix-authentication-service";
+        key = "keycloak_client_secret";
+      };
+    };
   };
 
   cloud.services.matrix-authentication-service.config =
@@ -185,9 +197,8 @@ in
                 id = "01MANFDSQB9CHDYTYMVPHWC67X";
                 issuer = "https://auth.nichi.co";
                 human_name = "Pocket ID";
-                # TODO: sync from openbao
-                client_id = "0c999edf-ea8a-4a26-a72f-c7bb8a75b7b6";
-                client_secret_file = "/run/credentials/matrix-authentication-service.service/pocket-id-client-secret";
+                client_id = "matrix-authentication-service";
+                client_secret_file = "/run/credentials/matrix-authentication-service.service/client_secret";
                 token_endpoint_auth_method = "client_secret_basic";
                 scope = "openid email profile";
                 claims_imports = {
@@ -212,7 +223,7 @@ in
                 issuer = "https://id.nichi.co/realms/nichi";
                 token_endpoint_auth_method = "client_secret_basic";
                 client_id = "matrix-authentication-service";
-                client_secret_file = "/run/credentials/matrix-authentication-service.service/oidc-client-secret";
+                client_secret_file = "/run/credentials/matrix-authentication-service.service/keycloak_client_secret";
                 scope = "openid profile email";
                 claims_imports = {
                   localpart = {
@@ -245,14 +256,12 @@ in
       LoadCredential = [
         "encryption:${config.sops.secrets."matrix-authentication-service/encryption".path}"
         "shared:${config.sops.secrets."matrix-authentication-service/shared".path}"
-        "oidc-client-secret:${config.sops.secrets."matrix-authentication-service/oidc-client-secret".path}"
-        "pocket-id-client-secret:${
-          config.sops.secrets."matrix-authentication-service/pocket-id-client-secret".path
-        }"
         "key-kwwU9cVvV2:${config.sops.secrets."matrix-authentication-service/keys/kwwU9cVvV2".path}"
         "key-F3NNQzLmt4:${config.sops.secrets."matrix-authentication-service/keys/F3NNQzLmt4".path}"
         "key-f6A0kQMjmd:${config.sops.secrets."matrix-authentication-service/keys/f6A0kQMjmd".path}"
         "key-WNU225gZTr:${config.sops.secrets."matrix-authentication-service/keys/WNU225gZTr".path}"
+        "client_secret:${config.cloud.credentials.matrix-authentication-service.templates.client_secret.path}"
+        "keycloak_client_secret:${config.cloud.credentials.matrix-authentication-service.templates.keycloak_client_secret.path}"
       ];
       ExecStartPre = [
         (lib.escapeShellArgs (

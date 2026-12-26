@@ -188,8 +188,10 @@ module "vault_matrix_authentication_service" {
   mount  = vault_mount.secrets.path
   name   = "matrix-authentication-service"
   data = {
-    client_id     = pocketid_client.matrix_authentication_service.id
-    client_secret = pocketid_client.matrix_authentication_service.client_secret
+    keycloak_client_id     = keycloak_openid_client.matrix_authentication_service.client_id
+    keycloak_client_secret = keycloak_openid_client.matrix_authentication_service.client_secret
+    client_id              = pocketid_client.matrix_authentication_service.id
+    client_secret          = pocketid_client.matrix_authentication_service.client_secret
   }
   subject = "spiffe://nichi.link/matrix-authentication-service"
 }
