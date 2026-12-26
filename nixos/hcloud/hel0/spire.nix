@@ -54,9 +54,6 @@ in
         bind_address = "[::]";
         bind_port = 9443;
 
-        ca_key_type = "ec-p384";
-        jwt_key_type = "ec-p384";
-
         tls_config = {
           min_tls_version = "VersionTLS13";
         };
