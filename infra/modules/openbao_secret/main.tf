@@ -29,9 +29,10 @@ terraform {
 }
 
 resource "vault_kv_secret_v2" "main" {
-  mount     = var.mount
-  name      = var.name
-  data_json = jsonencode(var.data)
+  mount               = var.mount
+  name                = var.name
+  delete_all_versions = true
+  data_json           = jsonencode(var.data)
 }
 
 resource "vault_policy" "main" {
@@ -54,4 +55,8 @@ resource "vault_jwt_auth_backend_role" "main" {
   backend = "spiffe"
 
   token_policies = [vault_policy.main.name]
+
+  token_ttl               = 300
+  token_max_ttl           = 300
+  token_no_default_policy = true
 }

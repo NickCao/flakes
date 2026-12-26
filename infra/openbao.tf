@@ -4,9 +4,15 @@ resource "vault_mount" "secrets" {
   options = { version = "2" }
 }
 
+resource "vault_kv_secret_backend_v2" "secrets" {
+  mount        = vault_mount.secrets.path
+  max_versions = 1
+}
+
 resource "vault_kv_secret_v2" "scaleway_cockpit_par" {
-  mount = vault_mount.secrets.path
-  name  = "scaleway_cockpit_par"
+  mount               = vault_kv_secret_backend_v2.secrets.mount
+  name                = "scaleway_cockpit_par"
+  delete_all_versions = true
   data_json = jsonencode(
     {
       secret_key = scaleway_iam_api_key.victoriametrics.secret_key
@@ -16,8 +22,9 @@ resource "vault_kv_secret_v2" "scaleway_cockpit_par" {
 }
 
 resource "vault_kv_secret_v2" "scaleway_iam_restic" {
-  mount = vault_mount.secrets.path
-  name  = "scaleway_iam_restic"
+  mount               = vault_kv_secret_backend_v2.secrets.mount
+  name                = "scaleway_iam_restic"
+  delete_all_versions = true
   data_json = jsonencode(
     {
       api_endpoint = module.nichi_backup_ams.api_endpoint
@@ -29,8 +36,9 @@ resource "vault_kv_secret_v2" "scaleway_iam_restic" {
 }
 
 resource "vault_kv_secret_v2" "scaleway_iam_litestream" {
-  mount = vault_mount.secrets.path
-  name  = "scaleway_iam_litestream"
+  mount               = vault_kv_secret_backend_v2.secrets.mount
+  name                = "scaleway_iam_litestream"
+  delete_all_versions = true
   data_json = jsonencode(
     {
       access_key = scaleway_iam_api_key.litestream.access_key
@@ -40,9 +48,10 @@ resource "vault_kv_secret_v2" "scaleway_iam_litestream" {
 }
 
 resource "vault_kv_secret_v2" "vultr_bgp_password" {
-  mount                = vault_mount.secrets.path
+  mount                = vault_kv_secret_backend_v2.secrets.mount
   name                 = "vultr_bgp_password"
-  data_json_wo_version = 2
+  delete_all_versions  = true
+  data_json_wo_version = 3
   data_json_wo = jsonencode(
     {
       password = local.secrets.vultr.bgp_password
@@ -51,9 +60,10 @@ resource "vault_kv_secret_v2" "vultr_bgp_password" {
 }
 
 resource "vault_kv_secret_v2" "gravity" {
-  mount                = vault_mount.secrets.path
+  mount                = vault_kv_secret_backend_v2.secrets.mount
   name                 = "gravity"
-  data_json_wo_version = 1
+  delete_all_versions  = true
+  data_json_wo_version = 2
   data_json_wo = jsonencode(
     {
       registry    = local.secrets.gravity.registry
@@ -82,6 +92,10 @@ resource "vault_jwt_auth_backend_role" "restic" {
   backend = "spiffe"
 
   token_policies = [vault_policy.restic.name]
+
+  token_ttl               = 300
+  token_max_ttl           = 300
+  token_no_default_policy = true
 }
 
 resource "vault_policy" "litestream" {
@@ -104,6 +118,10 @@ resource "vault_jwt_auth_backend_role" "litestream" {
   backend = "spiffe"
 
   token_policies = [vault_policy.litestream.name]
+
+  token_ttl               = 300
+  token_max_ttl           = 300
+  token_no_default_policy = true
 }
 
 resource "vault_policy" "victoriametrics" {
@@ -126,6 +144,10 @@ resource "vault_jwt_auth_backend_role" "victoriametrics" {
   backend = "spiffe"
 
   token_policies = [vault_policy.victoriametrics.name]
+
+  token_ttl               = 300
+  token_max_ttl           = 300
+  token_no_default_policy = true
 }
 
 resource "vault_policy" "bgp" {
@@ -148,6 +170,10 @@ resource "vault_jwt_auth_backend_role" "bgp" {
   backend = "spiffe"
 
   token_policies = [vault_policy.bgp.name]
+
+  token_ttl               = 300
+  token_max_ttl           = 300
+  token_no_default_policy = true
 }
 
 resource "vault_policy" "gravity" {
@@ -170,11 +196,15 @@ resource "vault_jwt_auth_backend_role" "gravity" {
   backend = "spiffe"
 
   token_policies = [vault_policy.gravity.name]
+
+  token_ttl               = 300
+  token_max_ttl           = 300
+  token_no_default_policy = true
 }
 
 module "vault_immich" {
   source = "./modules/openbao_secret"
-  mount  = vault_mount.secrets.path
+  mount  = vault_kv_secret_backend_v2.secrets.mount
   name   = "immich"
   data = {
     client_id     = pocketid_client.immich.id
@@ -185,7 +215,7 @@ module "vault_immich" {
 
 module "vault_matrix_authentication_service" {
   source = "./modules/openbao_secret"
-  mount  = vault_mount.secrets.path
+  mount  = vault_kv_secret_backend_v2.secrets.mount
   name   = "matrix-authentication-service"
   data = {
     keycloak_client_id     = keycloak_openid_client.matrix_authentication_service.client_id

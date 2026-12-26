@@ -48,12 +48,20 @@
         before = [ config.systemd.services.${name}.name ];
         partOf = [ config.systemd.services.${name}.name ];
         requiredBy = [ config.systemd.services.${name}.name ];
+        wants = [
+          "network-online.target"
+          config.systemd.services.spire-agent.name
+        ];
+        after = [
+          "network-online.target"
+          config.systemd.services.spire-agent.name
+        ];
         environment = {
           HOME = "%t/%N";
         };
         serviceConfig = {
           Type = "oneshot";
-          TimeoutStartSec = "1min";
+          TimeoutStartSec = "5min";
           RemainAfterExit = true;
           DynamicUser = true;
           RuntimeDirectoryMode = "0700";
