@@ -8,35 +8,7 @@ let
   cfg = config.cloud.caddy;
   format = pkgs.formats.json { };
   configfile = format.generate "config.json" cfg.settings;
-  # TODO: automatic refresh
-  chain = pkgs.writeText "chain.pem" ''
-    -----BEGIN CERTIFICATE-----
-    MIIB/DCCAYKgAwIBAgIUKs/Ord2YsG2h2Sed72XBTOkkO5swCgYIKoZIzj0EAwMw
-    KTEnMCUGA1UEAxMeTmljaGkgWW9yb3p1eWEgVXNlciBDQSBSb290IFgxMB4XDTI2
-    MTIwMzAzNTc0M1oXDTI3MTIwMzAzNTgxM1owMTEvMC0GA1UEAxMmTmljaGkgWW9y
-    b3p1eWEgVXNlciBDQSBJbnRlcm1lZGlhdGUgRTIwdjAQBgcqhkjOPQIBBgUrgQQA
-    IgNiAARsPddIGBh+2r15PkreD46nJF9IC6E9cHqhAGGvOELZOTqPQBSCDITU1Zfo
-    1PJdp2+kl1bYN4Gj7gC6aNdONiGg7YLgR08EbJpznZK18H8j7d9zjiNfrHMT7xX+
-    za70QB2jYzBhMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MB0GA1Ud
-    DgQWBBRR6pMnvVK9+f1hpM8XZJlPXC0zzDAfBgNVHSMEGDAWgBQ2swK4rYFx/Ior
-    93D4Cv0++uM/SDAKBggqhkjOPQQDAwNoADBlAjEA1p3BogGcMP4AtCGl1u8pejzy
-    pk5Ti3l5Hn0iDpNVzPAcngJkVR6Z1O0DnXsJKU6MAjAqlqroGwQ0E2EnPMha9/F6
-    rRuFWnLJX+wUcevE7r9fl9HWDCh3BpeUFj1gGRthUdY=
-    -----END CERTIFICATE-----
-    -----BEGIN CERTIFICATE-----
-    MIIB9DCCAXqgAwIBAgIUeXa8KGXrGRjnt1vGmkLTn1K/rL4wCgYIKoZIzj0EAwMw
-    KTEnMCUGA1UEAxMeTmljaGkgWW9yb3p1eWEgVXNlciBDQSBSb290IFgxMB4XDTI2
-    MTIwMzAzNTc0MloXDTM2MTEzMDAzNTgxMlowKTEnMCUGA1UEAxMeTmljaGkgWW9y
-    b3p1eWEgVXNlciBDQSBSb290IFgxMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEygNn
-    HGi3IGtcYVo4ZrlHhu1c0/DlfrO1AbHPAO87/yApS+d7azD1aVpkPpMFsLhiL8A+
-    1Ec7s8Bvcdd7AO05JGT1DcF239Mpm7G0X2iQjBx1p3cmMU/3SBrL+uK9SnC3o2Mw
-    YTAOBgNVHQ8BAf8EBAMCAQYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUNrMC
-    uK2BcfyKK/dw+Ar9PvrjP0gwHwYDVR0jBBgwFoAUNrMCuK2BcfyKK/dw+Ar9Pvrj
-    P0gwCgYIKoZIzj0EAwMDaAAwZQIwK2p/sw3cCxTvSbLoxMIZD2Ry5I3vHH/faW+0
-    03MMghmsMH+Z18/JirSpybghFy0HAjEA3lEKxZCrYYnOwXMuyBIKOq83Nh24NKzh
-    tcwBZAwewi6cqSIeNHyv+wEmsUjlR1BC
-    -----END CERTIFICATE-----
-  '';
+  chain = ../ca/user.crt;
 in
 {
 

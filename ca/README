@@ -1,0 +1,32 @@
+# User CA
+
+ykman piv keys generate -a eccp384 --pin-policy once --touch-policy always 9c user.pub
+
+openssl req -new -x509 -days 365 -sha384 \
+  -key "pkcs11:id=%02;type=private" \
+  -subj "/C=US/O=nichi.co/CN=E1/" \
+  -addext "keyUsage = critical, digitalSignature, keyCertSign" \
+  -addext "extendedKeyUsage = clientAuth" \
+  -addext "basicConstraints = critical, CA:TRUE, pathlen:0" \
+  -addext "nameConstraints = critical, permitted;email:nichi.co" \
+  -out user.crt
+
+ykman piv certificates import 9c user.crt
+
+# User Certificate
+
+openssl req -new -newkey ec -noenc -pkeyopt ec_paramgen_curve:secp384r1 -sha384 \
+  -subj "/" \
+  -addext "keyUsage = critical, digitalSignature" \
+  -addext "extendedKeyUsage = clientAuth" \
+  -addext "basicConstraints = critical, CA:FALSE" \
+  -addext "subjectAltName = email:leaf@nichi.co" \
+  -keyout leaf.key -out leaf.csr
+
+openssl x509 -req -days 30 -sha384 -copy_extensions copy \
+  -in leaf.csr \
+  -CA user.crt \
+  -CAkey "pkcs11:id=%02;type=private" \
+  -out leaf.crt
+
+openssl pkcs12 -export -out leaf.pfx -inkey leaf.key -in leaf.crt
