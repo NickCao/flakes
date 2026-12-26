@@ -122,3 +122,20 @@ resource "pocketid_client" "miniflux" {
     "https://rss.nichi.co/oauth2/oidc/callback",
   ]
 }
+
+resource "pocketid_client" "home_assistant" {
+  name = "Home Assistant"
+
+  logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/home-assistant.svg"
+  dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/home-assistant-light.svg"
+
+  launch_url = "https://ha.nichi.co"
+
+  callback_urls = [
+    "https://ha.nichi.co/auth/oidc/callback",
+  ]
+
+  allowed_user_groups = [
+    pocketid_group.trusted.id,
+  ]
+}
