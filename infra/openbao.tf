@@ -80,6 +80,17 @@ module "vault_immich" {
   subject = "spiffe://nichi.link/immich"
 }
 
+module "vault_miniflux" {
+  source = "./modules/openbao_secret"
+  mount  = vault_kv_secret_backend_v2.secrets.mount
+  name   = "miniflux"
+  data = {
+    client_id     = pocketid_client.miniflux.id
+    client_secret = pocketid_client.miniflux.client_secret
+  }
+  subject = "spiffe://nichi.link/miniflux"
+}
+
 module "vault_matrix_authentication_service" {
   source = "./modules/openbao_secret"
   mount  = vault_kv_secret_backend_v2.secrets.mount

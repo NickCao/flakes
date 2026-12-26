@@ -90,6 +90,8 @@ resource "pocketid_client" "immich" {
   logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/immich.svg"
   dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/immich-light.svg"
 
+  launch_url = "https://immich.nichi.co"
+
   callback_urls = [
     "app.immich:///oauth-callback",
     "https://immich.nichi.co/auth/login",
@@ -100,5 +102,18 @@ resource "pocketid_client" "immich" {
 
   allowed_user_groups = [
     pocketid_group.trusted.id,
+  ]
+}
+
+resource "pocketid_client" "miniflux" {
+  name = "Miniflux"
+
+  logo_url      = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/miniflux.svg"
+  dark_logo_url = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/miniflux-light.svg"
+
+  launch_url = "https://rss.nichi.co"
+
+  callback_urls = [
+    "https://rss.nichi.co/oauth2/oidc/callback",
   ]
 }
