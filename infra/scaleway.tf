@@ -311,7 +311,6 @@ storage_class = ONEZONE_IA
 EOT
 }
 
-# TODO: add monitoring
 resource "scaleway_job_definition" "rclone" {
   project_id = scaleway_account_project.storage.id
 

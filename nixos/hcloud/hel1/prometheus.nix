@@ -275,6 +275,12 @@ in
               alert = "LitestreamSyncError";
               expr = "litestream_sync_error_count > 0";
             }
+            {
+              alert = "ServerlessJobFailed";
+              expr = ''
+                (serverless_job_run:state_failed == 1) or (serverless_job_run:state_internal_error == 1)
+              '';
+            }
           ];
         }
       ];
