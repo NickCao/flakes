@@ -1,6 +1,6 @@
 # User CA
 
-ykman piv keys generate -a eccp384 --pin-policy once --touch-policy always 9c user.pub
+ykman piv keys generate -a eccp384 --pin-policy always --touch-policy always 9c user.pub
 
 openssl req -new -x509 -days 365 -sha384 \
   -key "pkcs11:id=%02;type=private" \
@@ -20,7 +20,7 @@ openssl req -new -newkey ec -noenc -pkeyopt ec_paramgen_curve:secp384r1 -sha384 
   -addext "keyUsage = critical, digitalSignature" \
   -addext "extendedKeyUsage = clientAuth" \
   -addext "basicConstraints = critical, CA:FALSE" \
-  -addext "subjectAltName = email:leaf@nichi.co" \
+  -addext "subjectAltName = critical, email:leaf@nichi.co" \
   -keyout leaf.key -out leaf.csr
 
 openssl x509 -req -days 30 -sha384 -copy_extensions copy \
