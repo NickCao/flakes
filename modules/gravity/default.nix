@@ -507,6 +507,7 @@ in
         overrideStrategy = "asDropin";
         wantedBy = [ "multi-user.target" ];
         restartTriggers = [ config.environment.etc."tayga/nat64.conf".source ];
+        reloadTriggers = [ config.environment.etc."tayga/nat64.map".source ];
         serviceConfig.User = config.users.users.nat64.name;
       };
 
@@ -516,7 +517,10 @@ in
         prefix 64:ff9b::/96
         dynamic-pool 10.201.0.0/16
         wkpf-strict no
+        map-file /etc/tayga/nat64.map
+      '';
 
+      environment.etc."tayga/nat64.map".text = ''
         map 44.32.148.18 2a0c:b641:69c:99cc::2
         map 44.32.148.101 2a0c:b641:69c:1600::1
         map 44.32.148.102 2a0c:b641:69c:30e0::1
