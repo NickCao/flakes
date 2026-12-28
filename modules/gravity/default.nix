@@ -448,6 +448,7 @@ in
         };
         tunConfig = {
           User = config.users.users.nat64.name;
+          MultiQueue = true;
         };
       };
       systemd.network.networks.nat64 = {
@@ -481,6 +482,7 @@ in
         };
         tunConfig = {
           User = config.users.users.divi.name;
+          MultiQueue = true;
         };
       };
       systemd.network.networks.divi = {
