@@ -9,6 +9,7 @@
     ./victorialogs.nix
     ./acme-dns.nix
     ./stalwart.nix
+    ./geofeed.nix
   ];
 
   sops.defaultSopsFile = ./secrets.yaml;
