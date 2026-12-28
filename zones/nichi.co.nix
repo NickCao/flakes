@@ -65,6 +65,7 @@ dns.lib.toString "nichi.co" {
     matrix-auth.CNAME = [ "hio0.nichi.link." ];
     metrics.CNAME = [ "hel1.nichi.link." ];
     bouncer.CNAME = [ "hio0.nichi.link." ];
+    geofeed.CNAME = [ "hel1.nichi.link." ];
     mastodon.CNAME = [ "hio0.nichi.link." ];
     acme-dns.NS = [ "hel1.nichi.link." ];
 
